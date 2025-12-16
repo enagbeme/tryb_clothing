@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Addresses - TRYB Clothing</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div th:replace="fragments/header :: header"></div>
+
+    <div class="container">
+        <div class="addresses-container">
+            <div class="addresses-header">
+                <h1>My Addresses</h1>
+                <button class="btn btn-primary" id="addAddressBtn">Add New Address</button>
+            </div>
+
+            <!-- Add/Edit Address Form -->
+            <div class="address-form-container" id="addressFormContainer" style="display: none;">
+                <h2>Add New Address</h2>
+                <form th:action="@{/addresses}" th:object="${newAddress}" method="post" class="address-form">
+                    <div class="form-group" th:classappend="${#fields.hasErrors('streetAddress')} ? 'has-error'">
+                        <label for="streetAddress">Street Address</label>
+                        <input type="text" id="streetAddress" th:field="*{streetAddress}" required>
+                        <span class="error" th:if="${#fields.hasErrors('streetAddress')}" th:errors="*{streetAddress}"></span>
+                    </div>
+
+                    <div class="form-group" th:classappend="${#fields.hasErrors('city')} ? 'has-error'">
+                        <label for="city">City</label>
+                        <input type="text" id="city" th:field="*{city}" required>
+                        <span class="error" th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></span>
+                    </div>
+
+                    <div class="form-group" th:classappend="${#fields.hasErrors('state')} ? 'has-error'">
+                        <label for="state">State</label>
+                        <input type="text" id="state" th:field="*{state}" required>
+                        <span class="error" th:if="${#fields.hasErrors('state')}" th:errors="*{state}"></span>
+                    </div>
+
+                    <div class="form-group" th:classappend="${#fields.hasErrors('zipCode')} ? 'has-error'">
+                        <label for="zipCode">ZIP Code</label>
+                        <input type="text" id="zipCode" th:field="*{zipCode}" required>
+                        <span class="error" th:if="${#fields.hasErrors('zipCode')}" th:errors="*{zipCode}"></span>
+                    </div>
+
+                    <div class="form-group" th:classappend="${#fields.hasErrors('country')} ? 'has-error'">
+                        <label for="country">Country</label>
+                        <input type="text" id="country" th:field="*{country}" required>
+                        <span class="error" th:if="${#fields.hasErrors('country')}" th:errors="*{country}"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" th:field="*{default}"> Set as default address
+                        </label>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Save Address</button>
+                        <button type="button" class="btn btn-secondary" id="cancelAddressBtn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Addresses List -->
+            <div class="addresses-list" th:if="${!addresses.empty}">
+                <div th:each="address : ${addresses}" class="address-card">
+                    <div class="address-content">
+                        <div class="address-header">
+                            <h3 th:text="${address.streetAddress}">123 Main St</h3>
+                            <span th:if="${address.default}" class="default-badge">Default</span>
+                        </div>
+                        <div class="address-details">
+                            <p th:text="${address.city + ', ' + address.state + ' ' + address.zipCode}">City, State ZIP</p>
+                            <p th:text="${address.country}">Country</p>
+                        </div>
+                    </div>
+                    <div class="address-actions">
+                        <a th:href="@{/addresses/{id}/edit(id=${address.id})}" class="btn btn-secondary">Edit</a>
+                        <form th:action="@{/addresses/{id}/delete(id=${address.id})}" method="post" style="display: inline;">
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this address?')">Delete</button>
+                        </form>
+                        <form th:if="${!address.default}" th:action="@{/addresses/{id}/set-default(id=${address.id})}" method="post" style="display: inline;">
+                            <button type="submit" class="btn btn-primary">Set as Default</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No Addresses Message -->
+            <div th:if="${addresses.empty}" class="no-addresses">
+                <p>You haven't added any addresses yet.</p>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="fragments/footer :: footer"></div>
+
+    <script th:src="@{/js/addresses.js}"></script>
+</body>
+</html>

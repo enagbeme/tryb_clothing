@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <!-- Necklace Chain -->
+  <path d="M60 50 C120 40, 180 40, 240 50" stroke="#000" fill="none" stroke-width="2"/>
+  
+  <!-- Left Medallion -->
+  <g transform="translate(90,60)">
+    <circle cx="0" cy="0" r="20" fill="#ffffff"/>
+    <path d="M-10,-10 L10,10 M-10,10 L10,-10" stroke="#fff" stroke-width="2"/>
+  </g>
+  
+  <!-- Center Medallion -->
+  <g transform="translate(150,65)">
+    <circle cx="0" cy="0" r="25" fill="#000"/>
+    <path d="M-15,0 L15,0 M0,-15 L0,15" stroke="#fff" stroke-width="2"/>
+  </g>
+  
+  <!-- Right Medallion -->
+  <g transform="translate(210,60)">
+    <circle cx="0" cy="0" r="20" fill="#ffffff"/>
+    <path d="M-10,-10 L10,10 M-10,10 L10,-10" stroke="#fff" stroke-width="2"/>
+  </g>
+  
+  <!-- TRYB Text -->
+  <text x="150" y="150" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="48" letter-spacing="10">
+    <tspan fill="#000">TRYB</tspan>
+  </text>
+</svg>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Checkout - TRYB Clothing</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div th:replace="fragments/header :: header"></div>
+
+    <div class="container">
+        <h1>Checkout</h1>
+
+        <div class="checkout-container">
+            <!-- Order Summary -->
+            <div class="order-summary">
+                <h2>Order Summary</h2>
+                <div class="cart-items">
+                    <div th:each="item : ${cartItems}" class="cart-item">
+                        <div class="item-details">
+                            <h3 th:text="${item.product.name}">Product Name</h3>
+                            <p>Quantity: <span th:text="${item.quantity}">1</span></p>
+                            <p>Price: $<span th:text="${#numbers.formatDecimal(item.unitPrice, 1, 2)}">0.00</span></p>
+                            <p>Subtotal: $<span th:text="${#numbers.formatDecimal(item.subtotal, 1, 2)}">0.00</span></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-totals">
+                    <p>Subtotal: $<span th:text="${#numbers.formatDecimal(subtotal, 1, 2)}">0.00</span></p>
+                    <p>Shipping: $<span th:text="${#numbers.formatDecimal(shippingCost, 1, 2)}">0.00</span></p>
+                    <p class="total">Total: $<span th:text="${#numbers.formatDecimal(total, 1, 2)}">0.00</span></p>
+                </div>
+            </div>
+
+            <!-- Checkout Form -->
+            <div class="checkout-form">
+                <form th:action="@{/checkout}" th:object="${checkoutDto}" method="post">
+                    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+                    <!-- Saved Addresses for Logged-in Users -->
+                    <div th:if="${savedAddresses != null and !savedAddresses.empty}" class="saved-addresses">
+                        <h3>Select a Saved Address</h3>
+                        <select id="savedAddressSelect" name="savedAddressId" th:field="*{savedAddressId}">
+                            <option value="">Use a new address</option>
+                            <option th:each="address : ${savedAddresses}"
+                                    th:value="${address.id}"
+                                    th:text="${address.streetAddress + ', ' + address.city + ', ' + address.state}">
+                                Address
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Contact Information</h3>
+                        <div class="form-group" th:classappend="${#fields.hasErrors('firstName')} ? 'has-error'">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" th:field="*{firstName}" required>
+                            <span class="error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></span>
+                        </div>
+
+                        <div class="form-group" th:classappend="${#fields.hasErrors('lastName')} ? 'has-error'">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" th:field="*{lastName}" required>
+                            <span class="error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></span>
+                        </div>
+
+                        <div class="form-group" th:classappend="${#fields.hasErrors('email')} ? 'has-error'">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" th:field="*{email}" required>
+                            <span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Shipping Address</h3>
+                        <div class="form-group" th:classappend="${#fields.hasErrors('streetAddress')} ? 'has-error'">
+                            <label for="streetAddress">Street Address</label>
+                            <input type="text" id="streetAddress" th:field="*{streetAddress}" required>
+                            <span class="error" th:if="${#fields.hasErrors('streetAddress')}" th:errors="*{streetAddress}"></span>
+                        </div>
+
+                        <div class="form-group" th:classappend="${#fields.hasErrors('city')} ? 'has-error'">
+                            <label for="city">City</label>
+                            <input type="text" id="city" th:field="*{city}" required>
+                            <span class="error" th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></span>
+                        </div>
+
+                        <div class="form-group" th:classappend="${#fields.hasErrors('state')} ? 'has-error'">
+                            <label for="state">State</label>
+                            <input type="text" id="state" th:field="*{state}" required>
+                            <span class="error" th:if="${#fields.hasErrors('state')}" th:errors="*{state}"></span>
+                        </div>
+
+                        <div class="form-group" th:classappend="${#fields.hasErrors('zipCode')} ? 'has-error'">
+                            <label for="zipCode">ZIP Code</label>
+                            <input type="text" id="zipCode" th:field="*{zipCode}" required>
+                            <span class="error" th:if="${#fields.hasErrors('zipCode')}" th:errors="*{zipCode}"></span>
+                        </div>
+
+                        <div class="form-group" th:classappend="${#fields.hasErrors('country')} ? 'has-error'">
+                            <label for="country">Country</label>
+                            <input type="text" id="country" th:field="*{country}" required>
+                            <span class="error" th:if="${#fields.hasErrors('country')}" th:errors="*{country}"></span>
+                        </div>
+                    </div>
+
+                    <!-- Create Account Option for Guest Users -->
+                    <div class="form-section" th:if="${savedAddresses == null}">
+                        <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" th:field="*{createAccount}" id="createAccount">
+                            Create an account with these details
+                        </label>
+                    </div>
+
+                    <div class="form-group" id="passwordGroup" style="display: none;">
+                        <label for="password">Password</label>
+                        <input type="password" th:field="*{password}" class="form-control">
+                        <div class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+                    </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Place Order</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="fragments/footer :: footer"></div>
+
+    <script th:src="@{/js/checkout.js}"></script>
+</body>
+</html>

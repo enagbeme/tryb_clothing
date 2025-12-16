@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Order Details - TRYB Clothing</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div th:replace="fragments/header :: header"></div>
+
+    <div class="container">
+        <div class="order-detail-container">
+            <div class="order-header">
+                <h1>Order Details</h1>
+                <a th:href="@{/orders}" class="btn btn-secondary">Back to Orders</a>
+            </div>
+
+            <div class="order-info-section">
+                <div class="order-summary">
+                    <h2>Order Summary</h2>
+                    <div class="info-group">
+                        <p>Order Number: <span th:text="${order.orderNumber}">ORDER123</span></p>
+                        <p>Order Date: <span th:text="${#temporals.format(order.orderDate, 'MMMM dd, yyyy')}">January 1, 2024</span></p>
+                        <p>Status: <span th:text="${order.status}" th:class="${order.status.toString().toLowerCase()}">PENDING</span></p>
+                    </div>
+                </div>
+
+                <div class="shipping-info">
+                    <h2>Shipping Information</h2>
+                    <div class="info-group">
+                        <p th:text="${order.firstName + ' ' + order.lastName}">John Doe</p>
+                        <p th:text="${order.email}">john@example.com</p>
+                        <p th:text="${order.shippingAddress.streetAddress}">123 Main St</p>
+                        <p th:text="${order.shippingAddress.city + ', ' + order.shippingAddress.state + ' ' + order.shippingAddress.zipCode}">City, State ZIP</p>
+                        <p th:text="${order.shippingAddress.country}">Country</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-items-section">
+                <h2>Order Items</h2>
+                <div class="order-items">
+                    <div th:each="item : ${order.items}" class="order-item">
+                        <div class="item-details">
+                            <div class="item-info">
+                                <h3 th:text="${item.product.name}">Product Name</h3>
+                                <p class="item-description" th:text="${item.product.description}">Product Description</p>
+                            </div>
+                            <div class="item-quantity">
+                                <p>Quantity: <span th:text="${item.quantity}">1</span></p>
+                            </div>
+                            <div class="item-price">
+                                <p>Price: $<span th:text="${#numbers.formatDecimal(item.unitPrice, 1, 2)}">0.00</span></p>
+                                <p>Subtotal: $<span th:text="${#numbers.formatDecimal(item.subtotal, 1, 2)}">0.00</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-totals">
+                    <div class="totals-row">
+                        <span>Subtotal:</span>
+                        <span>$<span th:text="${#numbers.formatDecimal(order.totalAmount, 1, 2)}">0.00</span></span>
+                    </div>
+                    <div class="totals-row">
+                        <span>Shipping:</span>
+                        <span>$0.00</span>
+                    </div>
+                    <div class="totals-row total">
+                        <span>Total:</span>
+                        <span>$<span th:text="${#numbers.formatDecimal(order.totalAmount, 1, 2)}">0.00</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-actions">
+                <a th:href="@{/orders/track/{orderNumber}(orderNumber=${order.orderNumber})}" class="btn btn-primary">Track Order</a>
+                <a th:href="@{/shop}" class="btn btn-secondary">Continue Shopping</a>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Order Confirmation - TRYB Clothing</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div th:replace="fragments/header :: header"></div>
+
+    <div class="container">
+        <div class="confirmation-container">
+            <div class="confirmation-header">
+                <h1>Thank You for Your Order!</h1>
+                <p>Your order has been successfully placed.</p>
+            </div>
+
+            <div class="order-details">
+                <h2>Order Details</h2>
+                <p>Order Number: <span th:text="${order.orderNumber}">ORDER123</span></p>
+                <p>Order Date: <span th:text="${#temporals.format(order.orderDate, 'MMMM dd, yyyy')}">January 1, 2024</span></p>
+                <p>Order Status: <span th:text="${order.status}">PENDING</span></p>
+
+                <div class="shipping-info">
+                    <h3>Shipping Information</h3>
+                    <p th:text="${order.firstName + ' ' + order.lastName}">John Doe</p>
+                    <p th:text="${order.shippingAddress.streetAddress}">123 Main St</p>
+                    <p th:text="${order.shippingAddress.city + ', ' + order.shippingAddress.state + ' ' + order.shippingAddress.zipCode}">City, State ZIP</p>
+                    <p th:text="${order.shippingAddress.country}">Country</p>
+                </div>
+
+                <div class="order-items">
+                    <h3>Order Items</h3>
+                    <div class="item" th:each="item : ${order.items}">
+                        <div class="item-details">
+                            <h4 th:text="${item.product.name}">Product Name</h4>
+                            <p>Quantity: <span th:text="${item.quantity}">1</span></p>
+                            <p>Price: $<span th:text="${#numbers.formatDecimal(item.unitPrice, 1, 2)}">0.00</span></p>
+                            <p>Subtotal: $<span th:text="${#numbers.formatDecimal(item.subtotal, 1, 2)}">0.00</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-summary">
+                    <h3>Order Summary</h3>
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span>$<span th:text="${#numbers.formatDecimal(order.totalAmount, 1, 2)}">0.00</span></span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping:</span>
+                        <span>$0.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span>$<span th:text="${#numbers.formatDecimal(order.totalAmount, 1, 2)}">0.00</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="confirmation-actions">
+                <a th:href="@{/orders/track/{orderNumber}(orderNumber=${order.orderNumber})}" class="btn btn-primary">Track Order</a>
+                <a th:href="@{/}" class="btn btn-secondary">Continue Shopping</a>
+            </div>
+
+            <!-- Account Creation Success Message -->
+            <div th:if="${order.createAccount}" class="account-creation-notice">
+                <p>Your account has been created successfully! You can now log in using your email address.</p>
+                <a th:href="@{/auth/login}" class="btn btn-primary">Log In</a>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <defs>
+    <pattern id="pattern1" patternUnits="userSpaceOnUse" width="30" height="30">
+      <path d="M0 15l15-15l15 15l-15 15z" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.2"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="#2c3e50"/>
+  <rect width="100%" height="100%" fill="url(#pattern1)"/>
+  <path d="M200 100c-20 0-40 10-40 30s20 30 40 30 40-10 40-30-20-30-40-30z" fill="#ffffff" opacity="0.1"/>
+  <circle cx="200" cy="150" r="50" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.3"/>
+</svg>

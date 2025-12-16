@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Track Order - TRYB Clothing</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div th:replace="fragments/header :: header"></div>
+
+    <div class="container">
+        <div class="tracking-container">
+            <h1>Track Your Order</h1>
+
+            <div class="order-basic-info">
+                <p>Order Number: <span th:text="${order.orderNumber}">ORDER123</span></p>
+                <p>Order Date: <span th:text="${#temporals.format(order.orderDate, 'MMMM dd, yyyy')}">January 1, 2024</span></p>
+            </div>
+
+            <div class="tracking-status">
+                <div class="status-timeline">
+                    <!-- Order Placed -->
+                    <div class="status-step completed">
+                        <div class="status-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="status-content">
+                            <h3>Order Placed</h3>
+                            <p th:text="${#temporals.format(order.orderDate, 'MMM dd, yyyy - HH:mm')}">Jan 1, 2024 - 12:00</p>
+                        </div>
+                    </div>
+
+                    <!-- Processing -->
+                    <div class="status-step" th:classappend="${order.status == T(com.enagbem.tryb_clothing.model.Order.OrderStatus).PROCESSING || order.status == T(com.enagbem.tryb_clothing.model.Order.OrderStatus).SHIPPED || order.status == T(com.enagbem.tryb_clothing.model.Order.OrderStatus).DELIVERED} ? 'completed' : ''">
+                        <div class="status-icon">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <div class="status-content">
+                            <h3>Processing</h3>
+                            <p>Your order is being processed</p>
+                        </div>
+                    </div>
+
+                    <!-- Shipped -->
+                    <div class="status-step" th:classappend="${order.status == T(com.enagbem.tryb_clothing.model.Order.OrderStatus).SHIPPED || order.status == T(com.enagbem.tryb_clothing.model.Order.OrderStatus).DELIVERED} ? 'completed' : ''">
+                        <div class="status-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="status-content">
+                            <h3>Shipped</h3>
+                            <p>Your order is on its way</p>
+                        </div>
+                    </div>
+
+                    <!-- Delivered -->
+                    <div class="status-step" th:classappend="${order.status == T(com.enagbem.tryb_clothing.model.Order.OrderStatus).DELIVERED} ? 'completed' : ''">
+                        <div class="status-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="status-content">
+                            <h3>Delivered</h3>
+                            <p>Package delivered</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="shipping-details">
+                <h2>Shipping Details</h2>
+                <div class="shipping-address">
+                    <p th:text="${order.firstName + ' ' + order.lastName}">John Doe</p>
+                    <p th:text="${order.shippingAddress.streetAddress}">123 Main St</p>
+                    <p th:text="${order.shippingAddress.city + ', ' + order.shippingAddress.state + ' ' + order.shippingAddress.zipCode}">City, State ZIP</p>
+                    <p th:text="${order.shippingAddress.country}">Country</p>
+                </div>
+            </div>
+
+            <div class="order-summary">
+                <h2>Order Summary</h2>
+                <div class="items-summary">
+                    <p><span th:text="${#lists.size(order.items)}">0</span> items</p>
+                    <p>Total: $<span th:text="${#numbers.formatDecimal(order.totalAmount, 1, 2)}">0.00</span></p>
+                </div>
+                <a th:href="@{/orders/{orderNumber}(orderNumber=${order.orderNumber})}" class="btn btn-secondary">View Order Details</a>
+            </div>
+
+            <!-- Cancelled Order Notice -->
+            <div th:if="${order.status == T(com.enagbem.tryb_clothing.model.Order.OrderStatus).CANCELLED}" class="cancelled-notice">
+                <div class="alert alert-warning">
+                    <h3>Order Cancelled</h3>
+                    <p>This order has been cancelled. If you have any questions, please contact our customer support.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="fragments/footer :: footer"></div>
+
+    <script th:src="@{/js/tracking.js}"></script>
+</body>
+</html>

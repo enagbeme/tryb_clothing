@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/main :: layout(~{::title}, ~{::main})}">
+<head>
+    <title th:text="${product.name} + ' - TRYB Clothing'">Product Details</title>
+</head>
+<body>
+    <main>
+        <div class="product-detail-container">
+            <div class="product-gallery">
+                <div class="main-image">
+                    <img th:if="${product.imageUrl}" th:src="${product.imageUrl}" class="product-image" alt="Product Image">
+                    <div th:unless="${product.imageUrl}" class="product-image pattern-bg">
+                        <span>No image available</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-info-detail">
+                <h1 class="product-title" th:text="${product.name}">Product Name</h1>
+                
+                <div class="product-price">
+                    <span class="price" th:text="${#numbers.formatCurrency(product.price)}">$99.99</span>
+                    <span class="stock-status" th:text="${product.stockQuantity > 0 ? 'In Stock' : 'Out of Stock'}"
+                          th:class="${product.stockQuantity > 0 ? 'in-stock' : 'out-of-stock'}">Stock Status</span>
+                </div>
+                
+                <div class="product-description">
+                    <h2>Description</h2>
+                    <p th:text="${product.description}">Product description here.</p>
+                </div>
+                
+                <div class="product-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Category</span>
+                        <span class="meta-value" th:text="${product.category}">Category</span>
+                    </div>
+                    
+                    <div class="meta-item">
+                        <span class="meta-label">Cultural Theme</span>
+                        <span class="meta-value" th:text="${product.culturalTheme}">Theme</span>
+                    </div>
+                    
+                    <div class="meta-item">
+                        <span class="meta-label">Stock Quantity</span>
+                        <span class="meta-value" th:text="${product.stockQuantity}">100</span>
+                    </div>
+                </div>
+                
+                <div class="product-actions">
+                    <a th:href="@{/products/{id}/edit(id=${product.id})}" class="btn btn-primary">Edit Product</a>
+                    <form th:action="@{/products/{id}(id=${product.id})}" th:method="delete" class="delete-form">
+                        <button type="submit" class="btn btn-secondary" 
+                                onclick="return confirm('Are you sure you want to delete this product?')">
+                            Delete Product
+                        </button>
+                    </form>
+                </div>
+                
+                <a href="/products" class="back-link">
+                    <span class="arrow">&larr;</span> Back to Products
+                </a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

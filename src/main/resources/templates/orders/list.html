@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Orders - TRYB Clothing</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div th:replace="fragments/header :: header"></div>
+
+    <div class="container">
+        <div class="orders-container">
+            <h1>My Orders</h1>
+
+            <div th:if="${orders.empty}" class="no-orders">
+                <p>You haven't placed any orders yet.</p>
+                <a th:href="@{/shop}" class="btn btn-primary">Start Shopping</a>
+            </div>
+
+            <div th:if="${!orders.empty}" class="orders-list">
+                <div th:each="order : ${orders}" class="order-card">
+                    <div class="order-header">
+                        <div class="order-info">
+                            <h3>Order #<span th:text="${order.orderNumber}">ORDER123</span></h3>
+                            <p>Placed on <span th:text="${#temporals.format(order.orderDate, 'MMMM dd, yyyy')}">January 1, 2024</span></p>
+                        </div>
+                        <div class="order-status" th:classappend="${order.status.toString().toLowerCase()}">
+                            <span th:text="${order.status}">PENDING</span>
+                        </div>
+                    </div>
+
+                    <div class="order-items">
+                        <div th:each="item : ${order.items}" class="order-item">
+                            <div class="item-details">
+                                <h4 th:text="${item.product.name}">Product Name</h4>
+                                <p>Quantity: <span th:text="${item.quantity}">1</span></p>
+                                <p>Price: $<span th:text="${#numbers.formatDecimal(item.unitPrice, 1, 2)}">0.00</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="order-footer">
+                        <div class="order-total">
+                            <p>Total: $<span th:text="${#numbers.formatDecimal(order.totalAmount, 1, 2)}">0.00</span></p>
+                        </div>
+                        <div class="order-actions">
+                            <a th:href="@{/orders/{orderNumber}(orderNumber=${order.orderNumber})}" class="btn btn-secondary">View Details</a>
+                            <a th:href="@{/orders/track/{orderNumber}(orderNumber=${order.orderNumber})}" class="btn btn-primary">Track Order</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/main :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>TRYB Shop - African Streetwear Collection</title>
+    <link rel="stylesheet" th:href="@{/css/shop.css}">
+</head>
+<body>
+    <main>
+
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="/" class="navbar-brand">
+                    <img th:src="@{/images/trby_white.png}" alt="TRYB Logo" class="nav-logo">
+                </a>
+                <div class="nav-links">
+                    <a href="/">Home</a>
+                    <a href="#contact-section">Contact</a>
+                </div>
+            </div>
+        </nav>
+        <!-- Shop Hero Section -->
+        <section class="shop-hero">
+            <div class="hero-content">
+                <h1>SHOP THE CULTURE</h1>
+                <p class="hero-subtitle">Wear your heritage. Make a statement.</p>
+            </div>
+            <div class="hero-pattern"></div>
+        </section>
+
+        <!-- Filter Section -->
+        <section class="filter-section">
+            <div class="filter-container">
+                <div class="filter-group">
+                    <label for="category">Category</label>
+                    <select id="category" class="filter-select">
+                        <option value="all">All Categories</option>
+                        <option value="t-shirts">T-Shirts</option>
+                        <option value="hoodies">Hoodies</option>
+                        <option value="accessories">Accessories</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="theme">Cultural Theme</label>
+                    <select id="theme" class="filter-select">
+                        <option value="all">All Themes</option>
+                        <option value="origins">TRYB Origins</option>
+                        <option value="233">+233 Collection</option>
+                        <option value="ancestors">The Ancestors</option>
+                    </select>
+                </div>
+                <div class="search-group">
+                    <input
+                            type="text"
+                            placeholder="Search products..."
+                            class="search-input"
+                            style="color: black; background-color: #f5f5f5;"
+                    >
+                    <button class="search-btn">Search</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Grid -->
+        <section class="products-section">
+            <div class="products-grid">
+                <div th:each="product : ${products}" class="product-card">
+                    <div class="product-image">
+                        <img th:src="${product.imageUrl}" th:alt="${product.name}">
+                    </div>
+                    <div class="product-info">
+                        <h3 th:text="${product.name}" style="color: black;">Product Name</h3>
+                        <p class="product-description" th:text="${product.description}" style="color: black;">Product Description</p>
+                        <div class="product-meta" >
+                            <span class="product-price" style="color: black;" th:text="'$' + ${#numbers.formatDecimal(product.price, 0, 2)}">$0.00</span>
+                            <span class="product-theme" style="color: black;" th:text="${product.culturalTheme}">Cultural Theme</span>
+                        </div>
+                        <button class="btn btn-primary add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- No Results Message -->
+        <div th:if="${#lists.isEmpty(products)}" class="no-results">
+            <p>No products found matching your criteria.</p>
+        </div>
+
+        <!-- Collection Highlights -->
+        <section class="collection-highlights">
+            <h2>Featured Collections</h2>
+            <div class="highlights-grid">
+                <div class="highlight-card origins">
+                    <h3>TRYB Origins</h3>
+                    <p>Explore our signature collection</p>
+                </div>
+                <div class="highlight-card ghana">
+                    <h3>+233 Collection</h3>
+                    <p>Ghana's street culture reimagined</p>
+                </div>
+                <div class="highlight-card ancestors">
+                    <h3>The Ancestors</h3>
+                    <p>Heritage meets modern style</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

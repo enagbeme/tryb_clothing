@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/main :: layout(~{::title}, ~{::section})}">
+<head>
+    <title>Login - TRYB Clothing</title>
+</head>
+<body>
+    <section class="auth-section">
+        <div class="auth-container">
+            <h1 class="auth-title">Login to TRYB</h1>
+            
+            <!-- Success Message -->
+            <div th:if="${successMessage}" class="alert alert-success" role="alert">
+                <span th:text="${successMessage}"></span>
+            </div>
+            
+            <!-- Error Message -->
+            <div th:if="${error}" class="alert alert-danger" role="alert">
+                <span th:text="${error}"></span>
+            </div>
+            
+            <!-- Login Form -->
+            <form th:action="@{/auth/login}" method="post" class="auth-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required class="form-control" 
+                           placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required class="form-control"
+                           placeholder="Enter your password">
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+            
+            <!-- Additional Links -->
+            <div class="auth-links">
+                <p>Don't have an account? <a th:href="@{/auth/register}">Register</a></p>
+                <p>Continue as <a th:href="@{/auth/guest-checkout}">Guest</a></p>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

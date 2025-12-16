@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <defs>
+    <pattern id="tribal" patternUnits="userSpaceOnUse" width="40" height="40">
+      <path d="M0 20h40M20 0v40" stroke="#ffffff" stroke-width="1" opacity="0.15"/>
+      <path d="M10 10l20 20M30 10l-20 20" stroke="#ffffff" stroke-width="1" opacity="0.15"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="#8e44ad"/>
+  <rect width="100%" height="100%" fill="url(#tribal)"/>
+  <circle cx="200" cy="150" r="70" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.2"/>
+  <path d="M160 150c0-40 80-40 80 0s-80 40-80 0z" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.3"/>
+</svg>
